@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Chalkboard SE', 'Comic Sans MS', sans-serif;
+    /* Impede seleção de texto e menu de segurar o dedo no iPad */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+body {
+    background-color: #f0f8ff;
+    color: #333;
+    text-align: center;
+    overscroll-behavior: none;
+    /* Evita o efeito "elástico" ao puxar a página no Safari */
+}
+
+header {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background-color: #ffe66d;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    color: #333;
+    box-shadow: 0 4px 0 #d4b830;
+    touch-action: manipulation;
+    /* Remove atraso de 300ms do clique no iOS */
+}
+
+.nav-btn.active {
+    background-color: #4ecdc4;
+    color: white;
+    box-shadow: 0 4px 0 #359c95;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.aba {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.aba.ativa {
+    display: block;
+}
+
+h2 {
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+/* Estilos da Área de Colorir */
+.paleta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.cor {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.btn-acao {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 15px;
+    background-color: #eee;
+    cursor: pointer;
+    font-weight: bold;
+    touch-action: manipulation;
+}
+
+.galeria-desenhos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.desenho {
+    min-height: 92px;
+    border: 3px solid #dff4f2;
+    border-radius: 16px;
+    background: #fff;
+    color: #555;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #bddbd8;
+    touch-action: manipulation;
+}
+
+.desenho.selecionado {
+    border-color: #ff6b6b;
+    background: #fff9db;
+    box-shadow: 0 3px 0 #e9b95b;
+}
+
+.desenho-icone {
+    display: block;
+    font-size: 2.8rem;
+    line-height: 1.15;
+}
+
+canvas {
+    border: 4px dashed #4ecdc4;
+    border-radius: 15px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    touch-action: none;
+}
+
+/* Estilos de Números e Alfabeto */
+.grade-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-item {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 16px;
+    background-color: #4ecdc4;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #359c95;
+    touch-action: manipulation;
+}
+
+.btn-item:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.visor-aprendizado {
+    background-color: #fff9db;
+    border: 4px solid #ffe66d;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.destaque {
+    font-size: 5.5rem;
+    font-weight: bold;
+    color: #ff6b6b;
+    display: block;
+    line-height: 1;
+}
+
+.texto-extenso {
+    font-size: 2rem;
+    margin: 10px 0;
+    color: #555;
+}
+
+.objetos {
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+}
+
+@media (max-width: 700px) {
+    .galeria-desenhos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    header h1 {
+        font-size: 1.45rem;
+    }
+
+    .nav-btn {
+        padding: 10px 14px;
+        font-size: 1rem;
+    }
+}

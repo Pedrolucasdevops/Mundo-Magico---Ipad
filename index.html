@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Bloqueia zoom acidental e ajusta para a tela do iPad -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Permite adicionar à Tela de Início do iPad como um aplicativo -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Mundo Mágico - iPad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎨 Mundo Mágico Infantil 🎈</h1>
+        <nav>
+            <button class="nav-btn active" onclick="mudarAba('colorir', this)">🖌️ Colorir</button>
+            <button class="nav-btn" onclick="mudarAba('numeros', this)">🔢 Números (1-10)</button>
+            <button class="nav-btn" onclick="mudarAba('alfabeto', this)">🔤 Alfabeto</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SEÇÃO 1: COLORIR -->
+        <section id="colorir" class="aba ativa">
+            <h2>Solte a imaginação e pinte!</h2>
+            <div class="galeria-desenhos" aria-label="Escolha um desenho para pintar">
+                <button class="desenho" data-desenho="borboleta" aria-label="Pintar borboleta">
+                    <span class="desenho-icone">🦋</span>
+                    <span>Borboleta</span>
+                </button>
+                <button class="desenho" data-desenho="flores" aria-label="Pintar flores">
+                    <span class="desenho-icone">🌼</span>
+                    <span>Flores</span>
+                </button>
+                <button class="desenho" data-desenho="gatinho" aria-label="Pintar gatinho">
+                    <span class="desenho-icone">🐱</span>
+                    <span>Gatinho</span>
+                </button>
+                <button class="desenho" data-desenho="peixe" aria-label="Pintar peixe">
+                    <span class="desenho-icone">🐟</span>
+                    <span>Peixe</span>
+                </button>
+                <button class="desenho" data-desenho="casa" aria-label="Pintar casa">
+                    <span class="desenho-icone">🏠</span>
+                    <span>Casinha</span>
+                </button>
+                <button class="desenho" data-desenho="dinossauro" aria-label="Pintar dinossauro">
+                    <span class="desenho-icone">🦕</span>
+                    <span>Dinossauro</span>
+                </button>
+            </div>
+            <div class="paleta">
+                <button class="cor" style="background: #ff3b30;" onclick="mudarCor('#ff3b30')"></button>
+                <button class="cor" style="background: #ff9500;" onclick="mudarCor('#ff9500')"></button>
+                <button class="cor" style="background: #ffcc00;" onclick="mudarCor('#ffcc00')"></button>
+                <button class="cor" style="background: #4cd964;" onclick="mudarCor('#4cd964')"></button>
+                <button class="cor" style="background: #5ac8fa;" onclick="mudarCor('#5ac8fa')"></button>
+                <button class="cor" style="background: #007aff;" onclick="mudarCor('#007aff')"></button>
+                <button class="cor" style="background: #af52de;" onclick="mudarCor('#af52de')"></button>
+                <button class="cor" style="background: #000000;" onclick="mudarCor('#000000')"></button>
+                <button class="btn-acao" onclick="mudarCor('#ffffff')">🧽 Borracha</button>
+                <button class="btn-acao" onclick="limparTela()">🗑️ Limpar</button>
+            </div>
+            <canvas id="quadro" width="700" height="450"></canvas>
+        </section>
+
+        <!-- SEÇÃO 2: NÚMEROS -->
+        <section id="numeros" class="aba">
+            <h2>Toque no número para ouvir e contar!</h2>
+            <div class="grade-botoes" id="lista-numeros"></div>
+            <div class="visor-aprendizado" id="visor-numero">
+                <span class="destaque">1</span>
+                <p class="texto-extenso">Um</p>
+                <div class="objetos">⭐</div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ALFABETO -->
+        <section id="alfabeto" class="aba">
+            <h2>Toque na letra para aprender!</h2>
+            <div class="grade-botoes" id="lista-letras"></div>
+            <div class="visor-aprendizado" id="visor-letra">
+                <span class="destaque">A</span>
+                <p class="texto-extenso">A de Abelha 🐝</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
